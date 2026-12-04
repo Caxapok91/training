@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивный тренажёр по eCourier для OxfordAQA International GCSE Computer Science Paper 1 (9210/1).">
+  <title>eCourier Trainer — IGCSE Computer Science 9210/1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">eC</div>
+        <div class="brand-text">
+          <h1>eCourier <span>Trainer</span></h1>
+          <p>OxfordAQA International GCSE Computer Science · 9210/1</p>
+        </div>
+      </div>
+
+      <nav class="tabs" id="mainTabs" aria-label="Разделы тренажёра">
+        <button class="tab-btn active" data-tab="overview">Обзор</button>
+        <button class="tab-btn" data-tab="theory">Теория</button>
+        <button class="tab-btn" data-tab="code">Код</button>
+        <button class="tab-btn" data-tab="practical">Практика</button>
+        <button class="tab-btn" data-tab="exam">Экзамен</button>
+        <button class="tab-btn" data-tab="skeleton">Шпаргалка</button>
+      </nav>
+
+      <div class="top-actions">
+        <div id="examTimerBadge" class="exam-timer-badge hidden">⏱ 00:00</div>
+        <button id="resetProgress" class="icon-btn" title="Сбросить весь прогресс" aria-label="Сбросить прогресс">↺</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= OVERVIEW ================= -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="hero card">
+          <div class="hero-copy">
+            <span class="eyebrow">Подготовка к Paper 1</span>
+            <h2>Освой <span class="accent">eCourier</span> — и экзамен станет прогулкой.</h2>
+            <p>Теория по скелет-программе, чтение кода, поиск ошибок и практические задачи в экзаменационном формате. С пояснениями, прогрессом и режимом мини-экзамена.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-goto="theory">Начать теорию</button>
+              <button class="secondary-btn" data-goto="practical">Перейти к задачам</button>
+            </div>
+            <div class="hero-note" id="heroCounts">Загрузка контента…</div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="street">
+              <div class="street-node"><span class="street-dot"></span><span>Gym</span><b class="token">1</b></div>
+              <div class="street-node"><span class="street-dot"></span><span>Cafe</span></div>
+              <div class="street-node"><span class="street-dot"></span><span>Office</span></div>
+              <div class="street-node"><span class="street-dot"></span><span>Garage</span></div>
+              <div class="street-node"><span class="street-dot"></span><span>Station</span></div>
+              <div class="street-node"><span class="street-dot"></span><span>Market</span></div>
+              <div class="street-node"><span class="street-dot"></span><span>School</span><b class="token">2</b></div>
+            </div>
+            <div class="floating-card">Balance +12<br><small>job completed</small></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span id="statTheory">0</span><small>вопросов теории</small></div>
+          <div class="stat-card"><span id="statCode">0</span><small>задач на чтение кода</small></div>
+          <div class="stat-card"><span id="statPractical">0</span><small>практических задач</small></div>
+          <div class="stat-card"><span id="statSolved">0</span><small>решено задач</small></div>
+          <div class="stat-card"><span id="statBest">—</span><small>лучший экзамен</small></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="eyebrow">Маршрут</span>
+            <h3>План подготовки</h3>
+            <ol class="plan-list">
+              <li><b>Разбери скелет.</b> Запомни класс, стартовые значения, формулу стоимости и условие победы.</li>
+              <li><b>Пройди теорию.</b> Отмечай темы, где объяснение оказалось неожиданным, и возвращайся к ним.</li>
+              <li><b>Тренируй чтение кода.</b> Считай cost и balance вручную, не подглядывая в ответ.</li>
+              <li><b>Реши практические задачи.</b> Сначала пиши свой код, потом сравнивай с разбором.</li>
+              <li><b>Сдай мини-экзамен.</b> Без подсказок и с таймером — как на настоящем Paper 1.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">Прогресс</span>
+            <h3>Твой результат</h3>
+            <div class="progress-row">
+              <span>Теория</span>
+              <div class="progress"><i id="barTheory"></i></div>
+              <b id="barTheoryText">0%</b>
+            </div>
+            <div class="progress-row">
+              <span>Код</span>
+              <div class="progress"><i id="barCode"></i></div>
+              <b id="barCodeText">0%</b>
+            </div>
+            <div class="progress-row">
+              <span>Практика</span>
+              <div class="progress"><i id="barPractical"></i></div>
+              <b id="barPracticalText">0%</b>
+            </div>
+            <p class="muted small" style="margin:16px 0 0">Прогресс сохраняется локально в браузере. Кнопка ↺ в правом верхнем углу сбрасывает всё.</p>
+          </div>
+        </div>
+
+        <div class="card tip-card">
+          <span class="eyebrow">Фокус</span>
+          <h3>Что чаще всего проверяют</h3>
+          <div class="tip-grid">
+            <div><b>Трассировка</b><span>Как меняются balance, position и cost после раунда.</span></div>
+            <div><b>Поиск ошибок</b><span>Нет валидации, не используется fuel, странный addPlace.</span></div>
+            <div><b>Доработка</b><span>Новые функции и правила без поломки старой логики.</span></div>
+            <div><b>Тестирование</b><span>Normal, boundary и erroneous test data.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= THEORY ================= -->
+      <section id="tab-theory" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Раздел 1</span>
+            <h2>Теория по коду</h2>
+            <p>Вопросы в формате экзамена. Выбери ответ — сразу увидишь объяснение на русском.</p>
+          </div>
+          <button id="theoryReset" class="ghost-btn">Сбросить теорию</button>
+        </div>
+        <div id="theoryFilters" class="chips"></div>
+        <div id="theoryMeta" class="quiz-meta"></div>
+        <div id="theoryCard"></div>
+      </section>
+
+      <!-- ================= CODE READING ================= -->
+      <section id="tab-code" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Раздел 2</span>
+            <h2>Чтение кода</h2>
+            <p>Предскажи вывод или результат выполнения фрагмента. Считай вручную — это лучшая тренировка трассировки.</p>
+          </div>
+          <button id="codeReset" class="ghost-btn">Сбросить раздел</button>
+        </div>
+        <div id="codeFilters" class="chips"></div>
+        <div id="codeMeta" class="quiz-meta"></div>
+        <div id="codeCard"></div>
+      </section>
+
+      <!-- ================= PRACTICAL ================= -->
+      <section id="tab-practical" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Раздел 3</span>
+            <h2>Практические задачи</h2>
+            <p>Задачи в стиле Paper 1: доработай eCourier, исправь ошибки, добавь функции. Сначала попробуй сам, затем открой разбор.</p>
+          </div>
+          <div id="practicalProgress" class="progress-pill">0 / 0 решено</div>
+        </div>
+        <div id="practicalFilters" class="chips"></div>
+        <div id="practicalGrid" class="practical-grid"></div>
+      </section>
+
+      <!-- ================= EXAM ================= -->
+      <section id="tab-exam" class="tab-panel">
+        <div id="examArea"></div>
+      </section>
+
+      <!-- ================= SKELETON ================= -->
+      <section id="tab-skeleton" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Справочник</span>
+            <h2>Шпаргалка по скелету</h2>
+            <p>Ключевые числа, карта функций и места, которые чаще всего становятся заданием на экзамене.</p>
+          </div>
+        </div>
+
+        <div id="skeletonFacts" class="facts-grid"></div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3>Карта функций</h3>
+          <div class="table-wrap">
+            <table id="functionTable">
+              <thead>
+                <tr><th>Функция</th><th>Что делает</th><th>На что смотреть</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3>Полный скелет Paper_1.py</h3>
+          <p class="muted small">Оригинальный код из файла. Полезно открыть перед практикой и мысленно пройти по функциям.</p>
+          <details class="code-details">
+            <summary>Показать код</summary>
+            <pre id="skeletonCode" class="code-block"></pre>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3>Опасные места и типичные вопросы</h3>
+          <ul id="bugList" class="bug-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>eCourier Trainer · подготовка к OxfordAQA International GCSE Computer Science 9210/1</span>
+      <span>Не является официальным материалом OxfordAQA</span>
+    </footer>
+  </div>
+
+  <!-- ================= TASK MODAL ================= -->
+  <div id="taskModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="modalLevel" class="pill easy">easy</span>
+          <h3 id="modalTitle">Задача</h3>
+        </div>
+        <button class="icon-btn" data-close-modal aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalBrief" class="brief"></p>
+
+        <h4>Требования</h4>
+        <ul id="modalRequirements" class="requirements"></ul>
+
+        <details class="hint-box">
+          <summary>Подсказки</summary>
+          <ul id="modalHints" class="hints"></ul>
+        </details>
+
+        <h4>Твоё решение</h4>
+        <textarea id="modalNotes" placeholder="Напиши здесь код или план решения. Черновик сохранится автоматически."></textarea>
+
+        <div class="modal-actions">
+          <button id="revealSolution" class="secondary-btn">Показать решение</button>
+          <button id="markSolved" class="primary-btn">Отметить как решённое</button>
+        </div>
+
+        <div id="solutionWrap" class="solution-wrap hidden">
+          <h4>Разбор</h4>
+          <p id="modalExplanation"></p>
+          <pre id="modalSolution" class="code-block"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
